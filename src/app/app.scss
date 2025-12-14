@@ -1,0 +1,252 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: var(--sdw-bg-primary);
+}
+
+.sdw-root {
+  &__column {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+
+    /* Верхнее меню - без отступов, накладывается на карту */
+    &:first-child {
+      min-height: 60px;
+      padding: 0 20px;
+      background-color: var(--sdw-bg-navigation);
+      color: var(--sdw-text-on-dark);
+      font-family: "Roboto Condensed", Arial, sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      border-bottom: 3px solid var(--sdw-accent-warning);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      z-index: 30; /* Выше всех элементов */
+      position: relative;
+    }
+
+    &_tall {
+      flex: 1;
+      align-items: stretch;
+      position: relative;
+      overflow: hidden; /* Чтобы панели не выходили за границы */
+    }
+  }
+
+  &__item {
+    /* Левая панель - наплывает на карту */
+    &:first-child {
+      width: 280px;
+      background-color: var(--sdw-bg-sidebar);
+      color: var(--sdw-text-on-dark);
+      border: none;
+      border-right: 3px solid var(--sdw-accent-secondary);
+      box-shadow: 4px 0 15px rgba(0, 0, 0, 0.3);
+      z-index: 20; /* Выше карты */
+      position: relative;
+      overflow-y: auto;
+      transform: translateX(0);
+      transition: transform 0.3s ease;
+
+      /* Эффект скрытия/показа */
+      &:hover {
+        transform: translateX(0);
+      }
+
+      /* Скрытая версия для экономии места */
+      &.collapsed {
+        width: 50px;
+        transform: translateX(-230px);
+
+        &:hover {
+          transform: translateX(0);
+        }
+      }
+    }
+
+    /* Центральная карта - на всю ширину между панелями */
+    &_wide {
+      flex: 1;
+      background-color: var(--sdw-map-background);
+      border: none;
+      margin: 0;
+      position: relative;
+      z-index: 10; /* Ниже панелей */
+      overflow: hidden;
+
+      /* Декоративный эффект "военной карты" */
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: linear-gradient(
+            rgba(42, 42, 40, 0.05) 1px,
+            transparent 1px
+          ),
+          linear-gradient(90deg, rgba(42, 42, 40, 0.05) 1px, transparent 1px);
+        background-size: 30px 30px;
+        pointer-events: none;
+      }
+
+      /* Затемнение краев для плавного перехода к панелям */
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        box-shadow: inset 280px 0 80px -80px rgba(28, 37, 65, 0.15),
+          inset -300px 0 80px -80px rgba(28, 37, 65, 0.15);
+        pointer-events: none;
+        z-index: 1;
+      }
+    }
+
+    /* Правая панель - наплывает на карту */
+    &:last-child {
+      width: 320px;
+      background-color: var(--sdw-bg-sidebar);
+      color: var(--sdw-text-on-dark);
+      border: none;
+      border-left: 3px solid var(--sdw-accent-info);
+      box-shadow: -4px 0 15px rgba(0, 0, 0, 0.3);
+      z-index: 20; /* Выше карты */
+      position: relative;
+      overflow-y: auto;
+      transform: translateX(0);
+      transition: transform 0.3s ease;
+
+      /* Эффект скрытия/показа */
+      &:hover {
+        transform: translateX(0);
+      }
+
+      /* Скрытая версия для экономии места */
+      &.collapsed {
+        width: 50px;
+        transform: translateX(270px);
+
+        &:hover {
+          transform: translateX(0);
+        }
+      }
+    }
+  }
+}
+
+/* Стилизация элементов меню в верхней строке */
+.sdw-root__row:first-child {
+  > * {
+    margin-right: 30px;
+    padding: 8px 0;
+    position: relative;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--sdw-accent-warning);
+    }
+
+    /* Активный пункт меню */
+    &.active {
+      color: var(--sdw-accent-warning);
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -3px;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background-color: var(--sdw-accent-warning);
+      }
+    }
+  }
+
+  /* Логотип/название игры */
+  > *:first-child {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: var(--sdw-accent-warning);
+    text-transform: uppercase;
+    margin-right: 40px;
+
+    /* Эффект "металлического" текста как на плакатах */
+    text-shadow: 1px 1px 0 var(--sdw-color-jet),
+      -1px -1px 0 rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Эффект "кромки" для карты, чтобы было видно границы */
+.sdw-root__item_wide {
+  border-top: 1px solid rgba(90, 90, 90, 0.2);
+  border-bottom: 1px solid rgba(90, 90, 90, 0.2);
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+  .sdw-root__row_tall {
+    flex-direction: column;
+  }
+
+  .sdw-root__item {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+    transform: none;
+
+    &:first-child,
+    &:last-child {
+      max-height: 250px;
+      border-bottom: 2px solid var(--sdw-accent-warning);
+    }
+
+    &_wide {
+      flex: 1;
+      min-height: 400px;
+    }
+  }
+
+  /* Убираем тени на мобильных */
+  .sdw-root__item:first-child::after,
+  .sdw-root__item:last-child::after {
+    display: none;
+  }
+
+  .sdw-root__item_wide::after {
+    box-shadow: none;
+  }
+}
+
+/* Анимация появления панелей при наведении */
+@keyframes slideInFromLeft {
+  from {
+    transform: translateX(-230px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(270px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

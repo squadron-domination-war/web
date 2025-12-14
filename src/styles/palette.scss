@@ -1,0 +1,65 @@
+:root {
+  /* Ядро интерфейса (Neutrals) */
+  --sdw-color-cardinal: #d6cfce;
+  --sdw-color-jet: #2a2a28;
+  --sdw-color-battleship-grey: #5a5a5a;
+  --sdw-color-white: #ffffff;
+
+  /* Структурные цвета (Structure & Trust) */
+  --sdw-color-independence: #3a506b;
+  --sdw-color-space-cadet: #1c2541;
+
+  /* Акцентные цвета (Action & Propaganda) */
+  --sdw-color-cinnabar: #cb3737;
+  --sdw-color-orange-peel: #ff9f1c;
+  --sdw-color-persian-green: #0a9396;
+  --sdw-color-un-blue: #4a90e2;
+}
+:root {
+  /* Фоны */
+  --sdw-bg-primary: var(--sdw-color-cardinal);
+  --sdw-bg-panel: var(--sdw-color-white);
+  --sdw-bg-sidebar: var(--sdw-color-independence);
+  --sdw-bg-navigation: var(--sdw-color-space-cadet);
+  --sdw-bg-card: var(--sdw-color-white);
+  --sdw-bg-map: var(--sdw-color-cardinal);
+
+  /* Текст */
+  --sdw-text-primary: var(--sdw-color-jet);
+  --sdw-text-secondary: var(--sdw-color-battleship-grey);
+  --sdw-text-on-dark: var(--sdw-color-white);
+  --sdw-text-on-accent: var(--sdw-color-white);
+  --sdw-text-link: var(--sdw-color-un-blue);
+
+  /* Обводки и разделители */
+  --sdw-border-primary: var(--sdw-color-cardinal);
+  --sdw-border-secondary: var(--sdw-color-battleship-grey);
+  --sdw-border-divider: var(--sdw-color-battleship-grey);
+
+  /* Акцентные цвета для действий и состояний */
+  --sdw-accent-primary: var(--sdw-color-cinnabar);
+  --sdw-accent-secondary: var(--sdw-color-orange-peel);
+  --sdw-accent-success: var(--sdw-color-persian-green);
+  --sdw-accent-info: var(--sdw-color-un-blue);
+  --sdw-accent-warning: var(--sdw-color-orange-peel);
+  --sdw-accent-danger: var(--sdw-color-cinnabar);
+
+  /* Цвета для интерактивной карты */
+  --sdw-map-friend: var(--sdw-color-persian-green);
+  --sdw-map-enemy: var(--sdw-color-cinnabar);
+  --sdw-map-target: var(--sdw-color-orange-peel);
+  --sdw-map-neutral: var(--sdw-color-un-blue);
+  --sdw-map-background: var(--sdw-color-cardinal);
+
+  /* Кнопки */
+  --sdw-button-primary-bg: var(--sdw-color-cinnabar);
+  --sdw-button-primary-text: var(--sdw-color-white);
+  --sdw-button-secondary-bg: var(--sdw-color-un-blue);
+  --sdw-button-secondary-text: var(--sdw-color-white);
+  --sdw-button-success-bg: var(--sdw-color-persian-green);
+  --sdw-button-success-text: var(--sdw-color-white);
+  --sdw-button-warning-bg: var(--sdw-color-orange-peel);
+  --sdw-button-warning-text: var(--sdw-color-space-cadet);
+  --sdw-button-outline-border: var(--sdw-color-un-blue);
+  --sdw-button-outline-text: var(--sdw-color-un-blue);
+}

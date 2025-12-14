@@ -1,0 +1,6 @@
+<div class="sdw-map">
+  <div class="ol-map" #olMapHost></div>
+  @for (marker of markers(); track $index) {
+  <sdw-marker [marker]="marker"></sdw-marker>
+  }
+</div>
