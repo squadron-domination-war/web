@@ -1,10 +1,10 @@
-import { Route } from "@angular/router";
-import { ROUTER_CONFIG } from "../entities/router/router.config";
-import { SdwMap } from "../features/map/map/map";
-import { SdwPanel } from "../features/panel/panel";
-import { StatisticsPage } from "../pages/statistics";
-import { RegistrationProfilePage } from "../pages/registration-profile";
-import { AboutPage } from "../pages/about";
+import { Route } from '@angular/router';
+import { ROUTER_CONFIG } from '../entities/router/router.config';
+import { SdwMap } from '../features/map/map/map';
+import { SdwPanel } from '../features/panel/panel';
+import { StatisticsPage } from '../pages/statistics';
+import { RegistrationProfilePage } from '../pages/registration-profile';
+import { AboutPage } from '../pages/about';
 
 export const appRoutes: Route[] = [
   {
@@ -23,15 +23,15 @@ export const appRoutes: Route[] = [
     component: SdwPanel,
   },
   {
-    path: "statistics",
+    path: 'statistics',
     component: StatisticsPage,
   },
   {
-    path: "registration-profile",
+    path: 'registration-profile',
     component: RegistrationProfilePage,
   },
   {
-    path: "about",
+    path: 'about',
     component: AboutPage,
   },
 ];

@@ -1,7 +1,7 @@
-import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { Panel } from "./panel";
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Panel } from './panel';
 
-describe("Panel", () => {
+describe('Panel', () => {
   let component: Panel;
   let fixture: ComponentFixture<Panel>;
 
@@ -15,7 +15,7 @@ describe("Panel", () => {
     fixture.detectChanges();
   });
 
-  it("should create", () => {
+  it('should create', () => {
     expect(component).toBeTruthy();
   });
 });

@@ -1,9 +1,9 @@
-import { Component } from "@angular/core";
+import { Component } from '@angular/core';
 
 @Component({
-  selector: "sdw-panel",
+  selector: 'sdw-panel',
   imports: [],
-  templateUrl: "./panel.html",
-  styleUrl: "./panel.scss",
+  templateUrl: './panel.html',
+  styleUrl: './panel.scss',
 })
 export class SdwPanel {}

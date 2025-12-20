@@ -8,9 +8,8 @@ describe('Marker', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SdwMarker]
-    })
-    .compileComponents();
+      imports: [SdwMarker],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(SdwMarker);
     component = fixture.componentInstance;

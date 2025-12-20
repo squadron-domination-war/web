@@ -1,15 +1,15 @@
 export const ROUTER_CONFIG = {
   root: {
-    path: "",
+    path: '',
     outlets: {
       left: {
-        name: "left",
+        name: 'left',
       },
       center: {
-        name: "center",
+        name: 'center',
       },
       right: {
-        name: "right",
+        name: 'right',
       },
     },
   },
